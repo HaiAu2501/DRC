@@ -1,0 +1,16 @@
+name: ours
+family: evidence_gated_matched_pulse_transport
+period: 5
+use_hazard: true
+decision_threshold: 0.99
+cost_power: 1.0
+score: matched_signature
+
+# Stage 1 is exactly matched_pulse for location. Fault-supporting categorical
+# outcomes additionally transport the within-bin signature amplitude to the
+# existing Stage-2 gain posterior.
+gain_min: ${stage2.gain_min}
+gain_max: ${stage2.gain_max}
+gain_grid_size: ${stage2.gain_grid_size}
+min_log_likelihood_ratio: 0.0
+coordinate_scale_floor: 0.05

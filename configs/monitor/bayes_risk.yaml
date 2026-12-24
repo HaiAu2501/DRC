@@ -1,0 +1,6 @@
+name: bayes_risk
+family: bayes_risk_reduction
+period: 5
+use_hazard: true
+decision_threshold: 0.99
+cost_power: 1.0

@@ -1,0 +1,10 @@
+name: ant
+id: Ant-v5
+kwargs:
+  exclude_current_positions_from_observation: true
+max_episode_steps: 1000
+mechanisms:
+  current: 0
+  change_probabilities: [0.0, 0.142857, 0.142857, 0.142857, 0.142857, 0.142857, 0.142857, 0.142858]
+  task_probabilities: [0.0, 0.08, 0.10, 0.12, 0.14, 0.16, 0.18, 0.22]
+  task_severities: [0.0, 1.0, 1.1, 1.2, 1.4, 1.6, 1.8, 2.0]

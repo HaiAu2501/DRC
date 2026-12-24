@@ -1,0 +1,7 @@
+name: matched_pulse
+family: matched_signature_pulse_ablation
+period: 5
+use_hazard: true
+decision_threshold: 0.99
+cost_power: 1.0
+score: matched_signature

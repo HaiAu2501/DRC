@@ -1,0 +1,17 @@
+name: ours_nogate
+family: evidence_gated_matched_pulse_transport
+period: 5
+use_hazard: true
+decision_threshold: 0.99
+cost_power: 1.0
+score: matched_signature
+
+# Ablation of `ours`: identical in every respect except that the evidence gate
+# is disabled. Every probe amplitude refines the conditional gain belief, even
+# when the categorical outcome supports the nominal hypothesis. This isolates
+# the contribution of the evidence gate.
+gain_min: ${stage2.gain_min}
+gain_max: ${stage2.gain_max}
+gain_grid_size: ${stage2.gain_grid_size}
+min_log_likelihood_ratio: -1.0e12
+coordinate_scale_floor: 0.05

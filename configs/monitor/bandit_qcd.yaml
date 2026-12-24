@@ -1,0 +1,6 @@
+name: bandit_qcd
+family: bandit_qcd
+period: 5
+use_hazard: false
+threshold: 4.0
+exploration: 1.0

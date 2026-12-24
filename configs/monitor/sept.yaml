@@ -1,0 +1,7 @@
+name: sept
+family: sept
+period: 5
+use_hazard: true
+decision_threshold: 0.99
+# Fixed open-loop diagnostic schedule learned once from the nominal probe model.
+schedule: information_per_cost

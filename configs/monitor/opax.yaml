@@ -1,0 +1,6 @@
+name: opax
+family: opax
+period: 5
+use_hazard: true
+decision_threshold: 0.99
+cost_power: 1.0

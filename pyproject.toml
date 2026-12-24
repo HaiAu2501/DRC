@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drc"
+version = "0.1.0"
+description = "Task readiness under dormant dynamics drift"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "gym-invmgmt>=0.2.1",
+  "gymnasium[box2d,classic-control,mujoco]>=1.0",
+  "hydra-core>=1.3",
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "omegaconf>=2.3",
+  "pandas>=2.0",
+  "torch>=2.2",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.setuptools]
+packages = [
+  "src",
+  "src.experiments",
+  "src.monitors",
+  "src.mujoco_readiness",
+  "src.ours",
+  "src.readiness",
+  "utils",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

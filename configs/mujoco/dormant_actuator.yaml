@@ -1,0 +1,37 @@
+name: dormant_actuator
+model_source: checkpoint
+trials: 20
+calibration_episodes: 12
+# Probe residuals are retained as a calibrated categorical likelihood channel.
+calibration_bins: 5
+calibration_smoothing: 1.0
+decision_calibration_episodes: 20
+decision_loss_epsilon: 1.0e-6
+alert_calibration_trials: 2000
+alert_false_alarm_rate: 0.05
+reveal_calibration_trials: 2000
+# Only the passive reactive-control residual remains binary.
+calibration_false_positive_rate: 0.05
+no_change_probability: 0.20
+# `calibration_gain` defines the labelled fault used to build the diagnostic
+# channel and matched signature. `changed_gain` is the true evaluation fault.
+# They are equal in the base protocol and intentionally differ in exp_03.
+calibration_gain: ${mujoco.changed_gain}
+changed_gain: 0.35
+change_episode_min: 10
+change_episode_max: 20
+reveal_episode_min: 35
+reveal_episode_max: 45
+probe_horizon: 8
+probe_amplitude: 0.25
+probe_step_cost: 0.01
+comparison_probe_period: 5
+passive_horizon: 8
+passive_amplitude: 0.20
+# Passive data only observes the current actuator, never the dormant ones.
+passive_positive_if_nominal: 0.05
+passive_positive_if_changed: 0.95
+future_horizon: 12
+future_amplitude: 0.25
+future_success_threshold: 0.15
+save_trajectories: true

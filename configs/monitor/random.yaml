@@ -1,0 +1,5 @@
+name: random
+family: periodic_random_probe
+period: 5
+use_hazard: true
+decision_threshold: 0.99

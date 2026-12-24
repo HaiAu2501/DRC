@@ -1,0 +1,66 @@
+defaults:
+  - _self_
+  - env: halfcheetah
+  - mujoco: dormant_actuator
+  - monitor: ours
+  - experiment: default
+
+seed: 0
+device: auto
+
+paths:
+  root: ${hydra:runtime.cwd}
+  dataset: ${paths.root}/artifacts/datasets/${env.name}.npz
+  checkpoint: ${paths.root}/artifacts/checkpoints/${env.name}_ensemble.pt
+  experiment_dir: ${paths.root}/artifacts/exp_01/${env.name}/${env.name}_${monitor.name}_seed${seed}
+
+data:
+  num_steps: 50000
+  policy: colored_noise
+  noise_correlation: 0.8
+
+model:
+  ensemble_size: 12
+  hidden_sizes: [256, 256, 256]
+  min_log_std: -5.0
+  max_log_std: 1.0
+
+train:
+  epochs: 150
+  batch_size: 512
+  learning_rate: 3.0e-4
+  weight_decay: 1.0e-5
+  validation_fraction: 0.1
+  bootstrap: true
+  patience: 20
+  num_workers: 0
+
+stage2:
+  enabled: true
+  # Task-agnostic local-dynamics recovery trajectories after a Stage-1 alert.
+  interaction_budget: 2
+  require_alert: true
+  # Stage 2 estimates actuator effectiveness instead of assuming the
+  # calibration fault magnitude is exactly known at deployment.
+  gain_min: 0.15
+  gain_max: 0.95
+  gain_grid_size: 9
+  likelihood_relative_temperature: 0.05
+  likelihood_minimum_temperature: 1.0e-10
+  # Posterior tail probability for the continuous return lower bound.
+  certificate_alpha: 0.10
+  minimum_return: 0.85
+  abstention_cost: 0.05
+  stage1_cost_weight: 1.0
+  stage2_cost_weight: 1.0
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    # Hydra resolves this before HydraConfig exists, so it must not depend on
+    # paths.root -> ${hydra:runtime.cwd}.
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}

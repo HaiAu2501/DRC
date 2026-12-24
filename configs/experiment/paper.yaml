@@ -1,0 +1,18 @@
+# @package _global_
+
+data:
+  num_steps: 500000
+
+model:
+  ensemble_size: 12
+  hidden_sizes: [512, 512, 512]
+
+train:
+  epochs: 300
+  batch_size: 1024
+  patience: 30
+
+mujoco:
+  trials: 50
+  calibration_episodes: 100
+  model_source: checkpoint

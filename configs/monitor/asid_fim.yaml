@@ -1,0 +1,16 @@
+name: asid_fim
+family: asid_fisher_information
+period: 5
+use_hazard: true
+decision_threshold: 0.99
+cost_power: 1.0
+
+# Use the same diagnostic scalar as matched_pulse and EG-MPT so that the
+# comparison isolates the acquisition rule.
+score: matched_signature
+
+# The matched channel is calibrated only at healthy and changed_gain. ASID's
+# local likelihood derivative is therefore a finite secant.
+fisher_probability_floor: 1.0e-8
+prior_variance_floor: 1.0e-4
+matrix_regularization: 1.0e-10

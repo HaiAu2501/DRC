@@ -1,0 +1,10 @@
+name: hopper
+id: Hopper-v5
+kwargs:
+  exclude_current_positions_from_observation: true
+max_episode_steps: 1000
+mechanisms:
+  current: 0
+  change_probabilities: [0.0, 0.5, 0.5]
+  task_probabilities: [0.0, 0.5, 0.5]
+  task_severities: [0.0, 1.0, 1.0]

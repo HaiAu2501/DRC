@@ -1,0 +1,10 @@
+name: halfcheetah
+id: HalfCheetah-v5
+kwargs:
+  exclude_current_positions_from_observation: true
+max_episode_steps: 1000
+mechanisms:
+  current: 0
+  change_probabilities: [0.0, 0.2, 0.2, 0.2, 0.2, 0.2]
+  task_probabilities: [0.0, 0.10, 0.15, 0.20, 0.25, 0.30]
+  task_severities: [0.0, 1.0, 1.2, 1.4, 1.7, 2.0]
